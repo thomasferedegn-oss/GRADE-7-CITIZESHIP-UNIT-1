@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Tutorial Center — Grade 7 Citizenship Education Unit 1 Interactive Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+            amharic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              100: '#d9eaff',
+              500: '#1d6ce0',
+              600: '#1554b8',
+              700: '#104191',
+              900: '#0b295e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-emerald-50/50 to-indigo-100 min-h-screen text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity & Custom Inline SVG Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-blue-600 to-amber-500 p-0.5 shadow-md flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl bg-slate-900" xmlns="http://www.w3.org/2000/svg" aria-label="YT Tutorial Center Logo">
+            <circle cx="32" cy="32" r="29" fill="#0f2952" stroke="#facc15" stroke-width="2.5"/>
+            <path d="M16 24L32 16L48 24L32 32Z" fill="#38bdf8"/>
+            <path d="M22 27V37C22 40 26.5 43 32 43C37.5 43 42 40 42 37V27" fill="none" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="24" y="45" width="16" height="8" rx="2" fill="#ef4444"/>
+            <polygon points="30,47 30,51 35,49" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">YT TUTORIAL CENTER</h1>
+            <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Grade 7 • Unit 1</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Citizenship Education • Contact: <span class="text-slate-700 font-semibold">0938017837</span></p>
+        </div>
+      </div>
+
+      <!-- Narrator & Teacher Dashboard Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="narratorToggleBtn" type="button" onclick="toggleNarrator()" title="Toggle British Female Narrator"
+          class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition shadow-sm">
+          <span id="narratorPulse" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="narratorStatusText">UK Narrator: ON</span>
+        </button>
+
+        <button type="button" onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Portal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Notification Toast (No alert()) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all">
+    <span id="toastIcon" class="text-lg">ℹ️</span>
+    <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: WELCOME & STUDENT IDENTIFICATION SCREEN           -->
+    <!-- ========================================================= -->
+    <section id="welcomeScreen" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 px-6 sm:px-10 py-8 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>Interactive Bilingual Assessment (English & አማርኛ)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Grade 7 Citizenship Education — Unit 1 Assessment
+        </h2>
+        <p class="mt-2 text-emerald-100 text-sm sm:text-base max-w-2xl">
+          Unit 1: Citizenship — Essence of Citizenship, Features & Importance of Good Citizenship, Ways of Acquiring & Losing Citizenship, and Ethiopian Citizenship Law (Proclamation No. 378/2003).
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-6">
+        <!-- Assessment Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700">70</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Total Items</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">5 + 5 + 60</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">T/F • Match • MCQ</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
+            <div class="text-2xl font-extrabold text-amber-700">Locked</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Irreversible Instant Feedback</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-center">
+            <div class="text-2xl font-extrabold text-indigo-700">UK Voice</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">British Female Narrator</div>
+          </div>
+        </div>
+
+        <!-- Student Identification Fields -->
+        <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Student Identification</h3>
+            <span class="text-xs font-semibold text-rose-600">* Required to start</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+              <input id="studentNameInput" type="text" placeholder="e.g., Selamawit Tadesse"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+            </div>
+            <div>
+              <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Student ID Number <span class="text-rose-500">*</span></label>
+              <input id="studentIdInput" type="text" placeholder="e.g., G7-CIT-019"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+            </div>
+          </div>
+          <p id="idErrorMsg" class="hidden text-sm font-semibold text-rose-600">
+            Please enter both your Full Name and Student ID Number before starting the quiz.
+          </p>
+        </div>
+
+        <!-- Instructions Box -->
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5 text-sm text-amber-950 space-y-1.5">
+          <p class="font-bold">📌 Assessment Instructions & Features:</p>
+          <ul class="list-disc list-inside space-y-1 text-amber-900">
+            <li><strong>Instant & Irreversible Feedback:</strong> Selecting an option immediately locks your choice, highlights the correct answer in green (and any error in red), and prevents changes.</li>
+            <li><strong>Well-Elaborated Bilingual Explanations:</strong> Every single question provides an in-depth explanation in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</li>
+            <li><strong>Clickable Matching Buttons:</strong> Part II features interactive term buttons on the right so you can pair each description with one tap.</li>
+            <li><strong>British Female Narrator:</strong> Click the speaker icon at any time to hear questions and explanations read aloud in a British accent.</li>
+          </ul>
+        </div>
+
+        <!-- Start Quiz & Voice Test Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button type="button" onclick="previewBritishVoice()"
+            class="w-full sm:w-auto px-5 py-3.5 rounded-2xl font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center justify-center gap-2">
+            <span>🔊 Test British Narrator Voice</span>
+          </button>
+
+          <button id="startQuizBtn" type="button" onclick="startQuiz()"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-lg shadow-emerald-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>Start Quiz Now</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE INTERACTIVE QUIZ SCREEN                    -->
+    <!-- ========================================================= -->
+    <section id="quizScreen" class="hidden space-y-5">
+
+      <!-- Top Progress & Student Status Strip -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="sectionBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+              Part I: True / False
+            </span>
+            <span id="questionCounter" class="text-sm font-bold text-slate-700">
+              Question 1 of 70
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-slate-500">Student: <strong id="displayStudentName" class="text-slate-800"></strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Score: <span id="liveScoreDisplay">0</span> / 70
+            </span>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-600 transition-all duration-300" style="width: 1.4%"></div>
+        </div>
+
+        <!-- Quick Question Jump Drawer Toggle -->
+        <div class="mt-3 flex items-center justify-between text-xs">
+          <span id="answeredCountLabel" class="text-slate-500 font-medium">Answered: 0 of 70</span>
+          <button type="button" onclick="toggleQuestionGrid()" class="text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1">
+            <span>Jump to Question #</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Question Navigator Grid -->
+        <div id="questionGridDrawer" class="hidden mt-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-3 mb-2 text-[11px] font-semibold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unanswered</span>
+          </div>
+          <div id="questionGridButtons" class="grid grid-cols-10 sm:grid-cols-14 gap-1.5 max-h-44 overflow-y-auto p-1">
+            <!-- Dynamically populated 1..70 buttons -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-5 sm:p-8 space-y-6">
+        <!-- Question Prompt & Narrator Button -->
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <p id="questionInstruction" class="text-xs font-bold uppercase tracking-wider text-emerald-700"></p>
+            <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
+          </div>
+          <button type="button" onclick="narrateCurrentQuestion()" title="Listen to question with British Narrator"
+            class="flex-shrink-0 p-3 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition shadow-sm flex items-center gap-1.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-bold">Read</span>
+          </button>
+        </div>
+
+        <!-- Answer Options Container (Dynamically rendered for T/F, Matching Clickable Buttons, or MCQ) -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Buttons injected here -->
+        </div>
+
+        <!-- Instant Feedback & Elaborated Bilingual Explanation Card -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-5 border-2 transition-all space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="feedbackBadgeIcon" class="text-2xl"></span>
+              <div>
+                <h4 id="feedbackHeadline" class="font-extrabold text-base"></h4>
+                <p id="feedbackCorrectLine" class="text-xs font-semibold"></p>
+              </div>
+            </div>
+            <button type="button" onclick="narrateCurrentExplanation()"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-800 border border-slate-300 shadow-sm flex items-center gap-1.5 transition">
+              <span>🔊 Narrate Explanation</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-black/10 space-y-2.5 text-sm leading-relaxed">
+            <div class="bg-white/85 rounded-xl p-4 shadow-sm">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-blue-700 mb-1">Detailed English Explanation</span>
+              <p id="explanationEn" class="text-slate-800 font-medium"></p>
+            </div>
+            <div class="bg-white/85 rounded-xl p-4 shadow-sm font-amharic">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">ዝርዝር የአማርኛ ማብራሪያ (Elaborated Amharic Explanation)</span>
+              <p id="explanationAm" class="text-slate-900 font-medium leading-loose"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls Footer: Back, Jump Next / Skip, and Submit -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="backBtn" type="button" onclick="prevQuestion()"
+            class="px-5 py-3 rounded-2xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button id="nextSkipBtn" type="button" onclick="nextOrSkipQuestion()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-2">
+              <span id="nextSkipLabel">Jump Next / Skip</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <button id="submitQuizBtn" type="button" onclick="submitQuiz()"
+              class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-md shadow-blue-600/20 transition flex items-center gap-2">
+              <span>Submit Quiz</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: AUTO-GRADED RESULTS & EMAIL SUBMISSION SCREEN     -->
+    <!-- ========================================================= -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-700 px-6 sm:px-10 py-8 text-white text-center">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+            Official Assessment Report
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Quiz Completed & Auto-Graded!</h2>
+          <p class="text-emerald-100 text-sm mt-1">YT Tutorial Center • Grade 7 Citizenship Education (Unit 1)</p>
+        </div>
+
+        <div class="p-6 sm:p-10 space-y-6">
+          <!-- Student & Score Summary Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold uppercase text-slate-400">Examinee Details</span>
+              <p id="resStudentName" class="text-lg font-extrabold text-slate-900 mt-1"></p>
+              <p class="text-sm text-slate-600 font-medium">ID: <span id="resStudentId" class="font-bold text-slate-800"></span></p>
+              <p id="resTimestamp" class="text-xs text-slate-400 mt-1"></p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center flex flex-col justify-center">
+              <span class="text-xs font-bold uppercase text-emerald-700">Total Score</span>
+              <div class="text-3xl sm:text-4xl font-extrabold text-emerald-900 mt-1">
+                <span id="resRawScore">0</span> <span class="text-lg font-bold text-emerald-600">/ 70</span>
+              </div>
+              <p id="resPercentage" class="text-sm font-bold text-emerald-700 mt-0.5">0%</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-center flex flex-col justify-center">
+              <span class="text-xs font-bold uppercase text-amber-700">Performance Grade</span>
+              <div id="resGradeBadge" class="text-2xl font-extrabold text-amber-900 mt-1">—</div>
+              <p id="resBreakdown" class="text-xs font-semibold text-amber-800 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Send Score via Email to Teacher (mesayferedegn2@gmail.com) -->
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+              <h3 class="text-base font-extrabold text-indigo-950">Send Official Score to Teacher</h3>
+              <p class="text-xs sm:text-sm text-indigo-800">
+                Click below to transmit your complete score report directly to <strong class="underline">mesayferedegn2@gmail.com</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+              <a id="mailtoTeacherBtn" href="#"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold text-sm text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Email Score to Teacher</span>
+              </a>
+              <button type="button" onclick="copyReportToClipboard()"
+                class="w-full sm:w-auto px-4 py-3.5 rounded-2xl font-bold text-sm bg-white text-indigo-700 border border-indigo-300 hover:bg-indigo-100 transition">
+                Copy Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="openTeacherDashboard()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-slate-800 text-white hover:bg-slate-700 transition">
+              View Teacher Summary Dashboard
+            </button>
+            <button type="button" onclick="resetQuizForNewStudent()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              Start New Attempt
+            </button>
+          </div>
+
+          <!-- Detailed Question-by-Question Review -->
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <h3 class="text-lg font-extrabold text-slate-900">Complete Item Review & Bilingual Explanations</h3>
+            <div id="reviewListContainer" class="space-y-3 max-h-[34rem] overflow-y-auto pr-1">
+              <!-- Populated dynamically on submission -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: TEACHER NOTIFICATION / SUMMARY DASHBOARD          -->
+    <!-- ========================================================= -->
+    <section id="teacherDashboardScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 px-6 sm:px-8 py-6 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Instructor Analytics & Records</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Teacher Summary Dashboard</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Recipient Email: mesayferedegn2@gmail.com | YT Tutorial Center (0938017837)</p>
+          </div>
+          <button type="button" onclick="closeTeacherDashboard()"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
+            ← Back to Quiz
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Class Summary Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-slate-500">Total Submissions</span>
+              <p id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <span class="text-xs font-bold text-blue-600">Class Average</span>
+              <p id="dashAvgScore" class="text-2xl font-extrabold text-blue-900 mt-1">0%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xs font-bold text-emerald-600">Highest Score</span>
+              <p id="dashHighScore" class="text-2xl font-extrabold text-emerald-900 mt-1">0 / 70</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <span class="text-xs font-bold text-amber-700">Pass Rate (≥50%)</span>
+              <p id="dashPassRate" class="text-2xl font-extrabold text-amber-900 mt-1">0%</p>
+            </div>
+          </div>
+
+          <!-- Submissions Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                  <th class="py-3 px-4 font-bold">#</th>
+                  <th class="py-3 px-4 font-bold">Student Full Name</th>
+                  <th class="py-3 px-4 font-bold">ID Number</th>
+                  <th class="py-3 px-4 font-bold">Score (/70)</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Date & Time</th>
+                  <th class="py-3 px-4 font-bold">Action</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200">
+                <!-- Rows dynamically inserted -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="exportDashboardCSV()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              Export Records (CSV)
+            </button>
+            <button type="button" onclick="clearTeacherRecords()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+              Clear Stored Records
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-600">YT Tutorial Center • Grade 7 Citizenship Education (Unit 1: Citizenship)</p>
+    <p class="mt-1">Contact: 0938017837 • Teacher Email: mesayferedegn2@gmail.com</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: COMPLETE 70-ITEM DATASET, ENGINE & NARRATOR   -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * Complete 70-Item Dataset for Grade 7 Citizenship Education Unit 1
+     * - 5 True / False Items
+     * - 5 Matching Items (featured with clickable term buttons on the right)
+     * - 60 Multiple Choice Items (proportionally distributed: 15 A, 15 B, 15 C, 15 D; non-patterned)
+     * - Well-elaborated bilingual explanations (English & Amharic) for every item
+     */
+    const quizData = [
+      // ==================== PART I: TRUE OR FALSE (5 ITEMS) ====================
+      {
+        id: 1,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Citizenship is both a legal status and a sense of identity within a political society.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "True. Citizenship refers to full and responsible membership of a state. It confers an official legal status recognized by law while also fostering a shared sense of national belonging and identity within a political society.",
+        explanationAm: "እውነት። ዜግነት በአንድ ሀገር ውስጥ ሙሉና ኃላፊነት የሚሰማው አባልነትን የሚያመለክት ሲሆን በሕግ የታወቀ ሕጋዊ ደረጃ (Legal status) እንዲሁም የባለቤትነትና የማንነት ስሜት (Sense of identity) ነው።"
+      },
+      {
+        id: 2,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Human beings are naturally born as either good citizens or bad citizens without needing civic education.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. Nobody is born as a good or bad citizen. Good citizenship values, ethics, and civic responsibilities are learned and nurtured over time through families, communities, friends, teachers, and schools.",
+        explanationAm: "ሐሰት። ማንም ሰው ጥሩ ወይም መጥፎ ዜጋ ሆኖ አይወለድም። የመልካም ዜግነት ባሕርያትና እሴቶች የሚማሩትና የሚዳብሩት ከቤተሰብ፣ ከማኅበረሰብ፣ ከጓደኞችና ከመምህራን በሚገኝ ትምህርትና አርአያነት ነው።"
+      },
+      {
+        id: 3,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Under international law, all countries are required to follow identical procedures for granting and revoking citizenship.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. As a general principle of international law, each sovereign state has the authority to define who its citizens are through its own domestic laws, so rules and procedures for acquiring or losing citizenship vary from country to country.",
+        explanationAm: "ሐሰት። በዓለም አቀፍ ሕግ መሠረት እያንዳንዱ ሉዓላዊ ሀገር ዜጎቹ እነማን እንደሆኑ በራሱ ሕግ የመወሰን ሥልጣን ስላለው ዜግነትን የመስጠትና የመሰረዝ ሥርዓቶች ከሀገር ሀገር ይለያያሉ።"
+      },
+      {
+        id: 4,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "According to Article 6 of the 1995 FDRE Constitution, a person born to either an Ethiopian mother or an Ethiopian father is an Ethiopian citizen.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "True. Article 6(1) of the 1995 FDRE Constitution explicitly establishes citizenship by descent (blood right), stating that any person of either sex shall be an Ethiopian national where both or either parent is Ethiopian.",
+        explanationAm: "እውነት። የ1995 (እ.ኤ.አ) የኢፌዴሪ ሕገ-መንግሥት አንቀጽ 6 መሠረት ወላጆቹ ሁለቱም ወይም አንደኛው (እናት ወይም አባት) ኢትዮጵያዊ የሆነ ማንኛውም ሰው በደም ሐረግ (Descent) ኢትዮጵያዊ ዜጋ ነው።"
+      },
+      {
+        id: 5,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Under Ethiopian citizenship law, the government has the authority to strip an Ethiopian citizen of nationality involuntarily against their choice.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. Article 33(1) of the FDRE Constitution and Proclamation No. 378/2003 strictly prohibit involuntary loss of citizenship; no Ethiopian national may be deprived of their Ethiopian citizenship against their will.",
+        explanationAm: "ሐሰት። በኢፌዴሪ ሕገ-መንግሥት አንቀጽ 33(1) እና በአዋጅ ቁጥር 378/2003 መሠረት ማንኛውም ኢትዮጵያዊ ያለ ፈቃዱ ወይም በግዴታ ዜግነቱን ሊገፈፍ አይችልም።"
+      },
+
+      // ==================== PART II: MATCHING ITEMS (5 ITEMS) ====================
+      {
+        id: 6,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 1: The ability and willingness to accommodate differences in ideas, religions, cultures, and viewpoints.",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Patriotism" },
+          { key: "C", text: "C. Tolerance" },
+          { key: "D", text: "D. Citizenship by Birth" },
+          { key: "E", text: "E. Citizenship by Descent" },
+          { key: "F", text: "F. Involuntary Loss" },
+          { key: "G", text: "G. Constitution" }
+        ],
+        correct: "C",
+        explanationEn: "Tolerance is the civic virtue of respecting and accommodating people who hold different beliefs, languages, religions, cultures, and viewpoints so that diverse communities can live together in peace.",
+        explanationAm: "መቻቻል (Tolerance) ማለት ከእኛ የተለየ ሐሳብ፣ ሃይማኖት፣ ባህል፣ ቋንቋና አመለካከት ያላቸውን ሰዎች የማክበርና አብሮ በሰላም የመኖር ፈቃደኝነትና ችሎታ ነው።"
+      },
+      {
+        id: 7,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 2: The legal principle under which a person's citizenship is determined by the nationality of one or both parents.",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Patriotism" },
+          { key: "C", text: "C. Tolerance" },
+          { key: "D", text: "D. Citizenship by Birth" },
+          { key: "E", text: "E. Citizenship by Descent" },
+          { key: "F", text: "F. Involuntary Loss" },
+          { key: "G", text: "G. Constitution" }
+        ],
+        correct: "E",
+        explanationEn: "Citizenship by Descent (also known as the 'blood right' or jus sanguinis) grants nationality to a child based on the citizenship of one or both biological parents, regardless of where the child is born.",
+        explanationAm: "ዜግነት በትውልድ ወይም በደም ሐረግ (Citizenship by Descent) ማለት አንድ ልጅ የትም ሀገር ቢወለድ የአንዱ ወይም የሁለቱም ወላጆቹን ዜግነት የሚያገኝበት የደም መብት መርሕ ነው።"
+      },
+      {
+        id: 8,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 3: The legal process by which a foreign individual applies and meets legal requirements to become a citizen.",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Patriotism" },
+          { key: "C", text: "C. Tolerance" },
+          { key: "D", text: "D. Citizenship by Birth" },
+          { key: "E", text: "E. Citizenship by Descent" },
+          { key: "F", text: "F. Involuntary Loss" },
+          { key: "G", text: "G. Constitution" }
+        ],
+        correct: "A",
+        explanationEn: "Naturalization is the formal legal process through which a foreign national acquires citizenship after birth—such as through marriage, adoption, or fulfilling residency and legal criteria.",
+        explanationAm: "ዜግነትን በሕጋዊ መንገድ ማግኘት ወይም ናቹራላይዜሽን (Naturalization) ማለት አንድ የውጭ ሀገር ዜጋ በጋብቻ፣ በጉዲፈቻ ወይም ሕጋዊ መስፈርቶችን አሟልቶ በማመልከት ዜግነት የሚያገኝበት ሂደት ነው።"
+      },
+      {
+        id: 9,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 4: Genuine affection for one's country accompanied by willingness to make sacrifices for its benefit and dignity.",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Patriotism" },
+          { key: "C", text: "C. Tolerance" },
+          { key: "D", text: "D. Citizenship by Birth" },
+          { key: "E", text: "E. Citizenship by Descent" },
+          { key: "F", text: "F. Involuntary Loss" },
+          { key: "G", text: "G. Constitution" }
+        ],
+        correct: "B",
+        explanationEn: "Patriotism is deep love, devotion, and loyalty to one's country, expressed both by defending its sovereignty and by serving it through education, sports, arts, science, and honest work.",
+        explanationAm: "ሀገር ወዳድነት (Patriotism) ማለት ለሀገር ያለ እውነተኛ ፍቅርና ክብር ሲሆን ሀገርን ከጠላት በመከላከል እንዲሁም በትምህርት፣ በስፖርት፣ በሥራና በበጎ አድራጎት የሀገርን ስም በማስጠራት ይገለጻል።"
+      },
+      {
+        id: 10,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 5: The rule under which anyone born inside the territorial boundaries of a state automatically becomes its citizen.",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Patriotism" },
+          { key: "C", text: "C. Tolerance" },
+          { key: "D", text: "D. Citizenship by Birth" },
+          { key: "E", text: "E. Citizenship by Descent" },
+          { key: "F", text: "F. Involuntary Loss" },
+          { key: "G", text: "G. Constitution" }
+        ],
+        correct: "D",
+        explanationEn: "Citizenship by Place of Birth (also called the 'right of soil' or jus soli) grants automatic citizenship to any child born within the physical territory of that state.",
+        explanationAm: "ዜግነት በትውልድ ቦታ (Citizenship by Birth / Right of soil) ማለት በአንድ ሀገር ግዛት ውስጥ የተወለደ ማንኛውም ሰው ወዲያውኑ የዚያ ሀገር ዜጋ የሚሆንበት አሠራር ነው።"
+      },
+
+      // ==================== PART III: 60 MULTIPLE CHOICE ITEMS ====================
+      // Distribution: 15 A, 15 B, 15 C, 15 D (Non-patterned)
+      {
+        id: 11,
+        section: "Part III: Multiple Choice (Q1 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "1. Why did the FDRE government redesign the former Civics and Ethical Education curriculum into Moral Education and Citizenship Education?",
+        options: [
+          { key: "A", text: "A. To remove all civic topics from secondary schools" },
+          { key: "B", text: "B. To replace classroom instruction with media programs" },
+          { key: "C", text: "C. To address declines in friendliness, integrity, and teamwork spirit" },
+          { key: "D", text: "D. To limit citizenship lessons only to university students" }
+        ],
+        correct: "C",
+        explanationEn: "Research revealed a decline in students' friendliness, integrity, and teamwork spirit alongside negative influences from irresponsible media, prompting the government to split the subject into Moral Education (Grades 1–6) and Citizenship Education (middle and secondary schools).",
+        explanationAm: "ጥናቶች በተማሪዎች ዘንድ የወዳጅነት፣ የታማኝነትና የቡድን ሥራ መንፈስ መቀነሱን ስላሳዩ መንግሥት ሥርዓተ-ትምህርቱን በመከለስ ከ1ኛ–6ኛ ክፍል 'የግብረ-ገብ ትምህርት'፣ በመካከለኛና ሁለተኛ ደረጃ ደግሞ 'የዜግነት ትምህርት' እንዲሰጥ አድርጓል።"
+      },
+      {
+        id: 12,
+        section: "Part III: Multiple Choice (Q2 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "2. At which school levels is Citizenship Education specifically taught under the redesigned Ethiopian curriculum?",
+        options: [
+          { key: "A", text: "A. Middle and secondary schools" },
+          { key: "B", text: "B. Kindergarten and grade one only" },
+          { key: "C", text: "C. Grades one through six exclusively" },
+          { key: "D", text: "D. Adult vocational centers only" }
+        ],
+        correct: "A",
+        explanationEn: "Under the redesigned curriculum, Moral Education is taught from Grades 1 to 6, whereas Citizenship Education is taught in middle and secondary schools to prepare active, responsible citizens.",
+        explanationAm: "በተሻሻለው ሥርዓተ-ትምህርት መሠረት የግብረ-ገብ ትምህርት ከ1ኛ እስከ 6ኛ ክፍል ሲሰጥ፣ የዜግነት ትምህርት ደግሞ በመካከለኛ (Middle) እና በሁለተኛ ደረጃ (Secondary) ትምህርት ቤቶች ይሰጣል።"
+      },
+      {
+        id: 13,
+        section: "Part III: Multiple Choice (Q3 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "3. How is a 'citizen' best defined in Unit 1 of the Grade 7 Citizenship Education textbook?",
+        options: [
+          { key: "A", text: "A. Any foreign visitor residing temporarily in a country" },
+          { key: "B", text: "B. A person who enjoys state protection without any obligations" },
+          { key: "C", text: "C. A person who has specific rights and responsibilities under the law" },
+          { key: "D", text: "D. An elected government official serving in parliament" }
+        ],
+        correct: "C",
+        explanationEn: "A citizen is a legally recognized member of a state who enjoys specific rights and state protection while bearing legal duties and responsibilities toward the country.",
+        explanationAm: "ዜጋ (Citizen) ማለት በአንድ ሀገር ሕግ መሠረት የተወሰኑ መብቶችና ጥበቃዎች የተሰጡት እንዲሁም በምላሹ ሕግ የማክበርና ሀገርን የመጠበቅ ግዴታዎች ያሉበት የሀገር አባል ነው።"
+      },
+      {
+        id: 14,
+        section: "Part III: Multiple Choice (Q4 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "4. Which of the following best describes the relationship between a citizen and the State?",
+        options: [
+          { key: "A", text: "A. A one-sided duty where only citizens obey rules" },
+          { key: "B", text: "B. A reciprocal obligation of citizen duty and state protection" },
+          { key: "C", text: "C. A voluntary contract that requires no obedience to laws" },
+          { key: "D", text: "D. An informal agreement enforced without legal rules" }
+        ],
+        correct: "B",
+        explanationEn: "Citizenship involves a reciprocal (two-way) obligation: citizens owe duties such as obeying laws, paying taxes, and defending the nation, while the State owes protection of their rights, safety, and welfare.",
+        explanationAm: "በዜጋና በመንግሥት መካከል ያለው ግንኙነት የሁለትዮሽ ግዴታ (Reciprocal obligation) ነው፤ ዜጎች ሕግ የማክበርና ግብር የመክፈል ግዴታ ሲኖርባቸው መንግሥት ደግሞ የዜጎችን መብትና ደኅንነት የመጠበቅ ግዴታ አለበት።"
+      },
+      {
+        id: 15,
+        section: "Part III: Multiple Choice (Q5 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "5. Which statement accurately captures the dual nature of 'citizenship'?",
+        options: [
+          { key: "A", text: "A. It is purely a travel document issued for tourism" },
+          { key: "B", text: "B. It is a temporary privilege granted only to taxpayers" },
+          { key: "C", text: "C. It is an inherited title restricted to government leaders" },
+          { key: "D", text: "D. It is both a legal status and a sense of identity" }
+        ],
+        correct: "D",
+        explanationEn: "The textbook emphasizes that citizenship is both an official legal status recognized by the state and a personal sense of belonging and identity within a political community.",
+        explanationAm: "ዜግነት በመንግሥት የታወቀ ሕጋዊ ደረጃ (Legal status) ከመሆኑም በላይ የአንድ ሀገር አባል የመሆን የማንነት ስሜት (Sense of identity) ነው።"
+      },
+      {
+        id: 16,
+        section: "Part III: Multiple Choice (Q6 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "6. Which of the following is a legal responsibility expected of Ethiopian citizens in exchange for state protection?",
+        options: [
+          { key: "A", text: "A. Obeying the law and paying taxes" },
+          { key: "B", text: "B. Avoiding participation in community affairs" },
+          { key: "C", text: "C. Ignoring environmental degradation" },
+          { key: "D", text: "D. Refusing to defend the country against enemies" }
+        ],
+        correct: "A",
+        explanationEn: "While Ethiopian citizens enjoy freedom of expression and legal protection, they are legally obligated to obey the law, pay taxes, protect the environment, and defend the nation.",
+        explanationAm: "ኢትዮጵያውያን ዜጎች ሐሳባቸውን የመግለጽና በሕግ የመጠበቅ መብት እንዳላቸው ሁሉ ሕግ የማክበር፣ ግብር የመክፈልና ሀገርን የመጠበቅ ኃላፊነት አለባቸው።"
+      },
+      {
+        id: 17,
+        section: "Part III: Multiple Choice (Q7 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "7. In the case study of the two village children whose parents refused to send them to school, what key lesson is emphasized?",
+        options: [
+          { key: "A", text: "A. Parents have absolute authority to deny children schooling" },
+          { key: "B", text: "B. Helping parents with farm work replaces formal education" },
+          { key: "C", text: "C. Teachers have no role in advocating for children's education" },
+          { key: "D", text: "D. A child's right to education does not depend solely on parents' goodwill" }
+        ],
+        correct: "D",
+        explanationEn: "The case study demonstrates that education is a fundamental right of every child protected by law, and parents cannot deny children schooling merely to keep them working on daily household or farm tasks.",
+        explanationAm: "የመንደሩ ሕፃናት ታሪክ የሚያስተምረን የልጆች የመማር መብት በሕግ የተረጋገጠ መሠረታዊ መብት እንጂ በወላጆች በጎ ፈቃድ ላይ ብቻ የተመሠረተ አለመሆኑን ነው።"
+      },
+      {
+        id: 18,
+        section: "Part III: Multiple Choice (Q8 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "8. How do individuals acquire the values and habits of good citizenship?",
+        options: [
+          { key: "A", text: "A. They are biologically inherited at birth" },
+          { key: "B", text: "B. They are taught by families, communities, friends, and teachers" },
+          { key: "C", text: "C. They are automatically granted upon reaching age eighteen" },
+          { key: "D", text: "D. They are acquired only by winning national awards" }
+        ],
+        correct: "B",
+        explanationEn: "Good citizenship is not an inborn biological trait; rather, it is cultivated through socialization and education provided by families, communities, peers, and teachers.",
+        explanationAm: "መልካም ዜግነት በተፈጥሮ የሚወረስ ሳይሆን ከቤተሰብ፣ ከማኅበረሰብ፣ ከጓደኞችና ከመምህራን በሚገኝ ትምህርትና ምክር የሚዳብር ባሕርይ ነው።"
+      },
+      {
+        id: 19,
+        section: "Part III: Multiple Choice (Q9 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "9. Which of the following behaviors is NOT a characteristic of a good citizen?",
+        options: [
+          { key: "A", text: "A. Listening respectfully to other people's opinions" },
+          { key: "B", text: "B. Helping vulnerable people who cannot help themselves" },
+          { key: "C", text: "C. Disregarding school rules and community regulations" },
+          { key: "D", text: "D. Remaining aware of societal rights and responsibilities" }
+        ],
+        correct: "C",
+        explanationEn: "A good citizen obeys laws and respects school and community regulations. Disregarding rules is contrary to good citizenship.",
+        explanationAm: "ጥሩ ዜጋ የትምህርት ቤት ደንቦችንና የሀገር ሕጎችን ያከብራል፤ ደንብና ሥርዓትን አለማክበር የመልካም ዜጋ መገለጫ አይደለም።"
+      },
+      {
+        id: 20,
+        section: "Part III: Multiple Choice (Q10 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "10. In the Parents' Day case study, why did the award-winning student establish and lead an anti-corruption club?",
+        options: [
+          { key: "A", text: "A. To punish classmates who disagreed with him" },
+          { key: "B", text: "B. To promote integrity, rule-following, and active school citizenship" },
+          { key: "C", text: "C. To avoid participating in regular academic classes" },
+          { key: "D", text: "D. To compete against teachers for school leadership" }
+        ],
+        correct: "B",
+        explanationEn: "The honored student demonstrated exemplary civic responsibility by obeying school rules, raising awareness among peers, living harmoniously with diverse classmates, and leading an anti-corruption club.",
+        explanationAm: "በወላጆች ቀን የተሸለመው ተማሪ የፀረ-ሙስና ክበብ ያቋቋመውና የመራው ታማኝነትን፣ ሕግ አክባሪነትንና ንቁ የትምህርት ቤት ተሳትፎን ለማስፋፋት ነው።"
+      },
+      {
+        id: 21,
+        section: "Part III: Multiple Choice (Q11 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "11. What is a 'law' as defined in the discussion of obeying the law?",
+        options: [
+          { key: "A", text: "A. A set of rules established by a community to govern how people act and behave" },
+          { key: "B", text: "B. A personal preference followed only when convenient" },
+          { key: "C", text: "C. A secret regulation known only to judges and police" },
+          { key: "D", text: "D. An optional guideline that carries no social accountability" }
+        ],
+        correct: "A",
+        explanationEn: "A law is a formal set of rules established by a community or state that governs how people act and behave in order to maintain peace, order, and justice.",
+        explanationAm: "ሕግ (Law) ማለት የሰዎችን ድርጊትና ባሕርይ ለመምራት እንዲሁም ሰላምንና ፍትሕን ለማስፈን በማኅበረሰብ ወይም በመንግሥት የሚወጣ የደንቦች ስብስብ ነው።"
+      },
+      {
+        id: 22,
+        section: "Part III: Multiple Choice (Q12 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "12. Which of the following actions demonstrates a citizen's duty to obey the law?",
+        options: [
+          { key: "A", text: "A. Evading taxes to increase personal savings" },
+          { key: "B", text: "B. Preserving the environment and treating others with respect" },
+          { key: "C", text: "C. Ignoring traffic regulations when no police are present" },
+          { key: "D", text: "D. Damaging public school property after hours" }
+        ],
+        correct: "B",
+        explanationEn: "Obeying the law includes paying taxes, preserving the environment, respecting parents, teachers, and authorities, and treating fellow citizens with dignity.",
+        explanationAm: "ሕግን ማክበር ማለት ግብር መክፈልን፣ አካባቢን መንከባከብን፣ ወላጆችንና መምህራንን መታዘዝን እንዲሁም ሌሎችን በአክብሮት መያዝን ያካትታል።"
+      },
+      {
+        id: 23,
+        section: "Part III: Multiple Choice (Q13 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "13. What is one of the primary responsibilities of a student at home and at school?",
+        options: [
+          { key: "A", text: "A. Reporting innocent classmates without evidence" },
+          { key: "B", text: "B. Refusing to cooperate with group assignments" },
+          { key: "C", text: "C. Learning, completing homework, and respecting classmates and teachers" },
+          { key: "D", text: "D. Focusing solely on personal gain while ignoring school cleanliness" }
+        ],
+        correct: "C",
+        explanationEn: "Responsibility entails taking positive action: students' core duties include studying diligently, completing homework at home, respecting peers and teachers, and keeping their environment clean.",
+        explanationAm: "ኃላፊነት ማለት ተገቢውን ተግባር መወጣት ሲሆን የአንድ ተማሪ ዋና ኃላፊነት በትጋት መማር፣ የቤት ሥራ መሥራት፣ መምህራንንና ጓደኞችን ማክበር እንዲሁም አካባቢን ማጽዳት ነው።"
+      },
+      {
+        id: 24,
+        section: "Part III: Multiple Choice (Q14 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "14. According to the textbook, what should a responsible citizen do upon witnessing tax fraud or smuggling?",
+        options: [
+          { key: "A", text: "A. Report the wrongdoing to the appropriate authorities" },
+          { key: "B", text: "B. Conceal the act to protect the offenders" },
+          { key: "C", text: "C. Participate in the activity for financial reward" },
+          { key: "D", text: "D. Ignore it because it only affects the government" }
+        ],
+        correct: "A",
+        explanationEn: "A responsible citizen exposes wrongdoing and reports illegal acts such as tax fraud, smuggling, or theft to the authorities to safeguard public resources and justice.",
+        explanationAm: "ኃላፊነት የሚሰማው ዜጋ እንደ ግብር ማጭበርበርና ኮንትሮባንድ ያሉ ሕገ-ወጥ ድርጊቶችን ሲመለከት ወይም ሲሰማ ለሚመለከተው የሕግ አካል የማሳወቅ ግዴታ አለበት።"
+      },
+      {
+        id: 25,
+        section: "Part III: Multiple Choice (Q15 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "15. Which quality of good citizenship enables people of different religions, languages, and ethnic groups to live together peacefully?",
+        options: [
+          { key: "A", text: "A. Intolerance" },
+          { key: "B", text: "B. Tolerance" },
+          { key: "C", text: "C. Segregation" },
+          { key: "D", text: "D. Authoritarianism" }
+        ],
+        correct: "B",
+        explanationEn: "Tolerance allows citizens from diverse religious, linguistic, and ethnic backgrounds to coexist peacefully by respecting one another's differences.",
+        explanationAm: "መቻቻል (Tolerance) የተለያየ ሃይማኖት፣ ቋንቋና ብሔር ያላቸው ዜጎች ልዩነታቸውን አክብረው በሰላምና በፍቅር አብረው እንዲኖሩ የሚያስችል የመልካም ዜግነት ባሕርይ ነው።"
+      },
+      {
+        id: 26,
+        section: "Part III: Multiple Choice (Q16 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "16. What does 'tolerance' require of a good citizen when encountering differing beliefs or outlooks?",
+        options: [
+          { key: "A", text: "A. Forcing others to abandon their cultural traditions" },
+          { key: "B", text: "B. Avoiding all communication with people from other backgrounds" },
+          { key: "C", text: "C. Mocking viewpoints that differ from one's own" },
+          { key: "D", text: "D. Accommodating differences in ideas and respecting others' value systems" }
+        ],
+        correct: "D",
+        explanationEn: "Tolerance means recognizing that others have an equal right to hold differing opinions, beliefs, and cultural practices, and treating their value systems with utmost respect.",
+        explanationAm: "መቻቻል ማለት ሌሎች ሰዎች ከእኛ የተለየ ሐሳብና እምነት የመያዝ መብት እንዳላቸው ተቀብሎ ባህላቸውንና እሴቶቻቸውን በሙሉ ልብ ማክበር ነው።"
+      },
+      {
+        id: 27,
+        section: "Part III: Multiple Choice (Q17 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "17. Which quality of good citizenship is defined as genuine affection for one's country and willingness to make sacrifices for its benefit?",
+        options: [
+          { key: "A", text: "A. Naturalization" },
+          { key: "B", text: "B. Statelessness" },
+          { key: "C", text: "C. Patriotism" },
+          { key: "D", text: "D. Individualism" }
+        ],
+        correct: "C",
+        explanationEn: "Patriotism is genuine love for one's country paired with active civic participation and readiness to sacrifice for the nation's peace, independence, and dignity.",
+        explanationAm: "ሀገር ወዳድነት (Patriotism) ማለት ለሀገር ያለ እውነተኛ ፍቅርና ለሀገር ጥቅም፣ ሰላምና ክብር መሥዋዕትነት ለመክፈል ዝግጁ መሆን ነው።"
+      },
+      {
+        id: 28,
+        section: "Part III: Multiple Choice (Q18 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "18. How did Ethiopian patriots at the Battle of Adwa demonstrate patriotism?",
+        options: [
+          { key: "A", text: "A. By surrendering national territory to avoid conflict" },
+          { key: "B", text: "B. By migrating abroad during foreign invasion" },
+          { key: "C", text: "C. By sacrificing their lives to defend Ethiopia's independence and dignity" },
+          { key: "D", text: "D. By refusing to cooperate across regional communities" }
+        ],
+        correct: "C",
+        explanationEn: "At the Battle of Adwa, Ethiopian heroes and patriots united and gave their precious lives to defeat foreign aggression and preserve Ethiopia's independence and dignity.",
+        explanationAm: "በዓድዋ ጦርነት ኢትዮጵያውያን አርበኞች የውጭ ወራሪን በመመከት የሀገራችንን ነፃነትና ክብር ለማስጠበቅ ውድ ሕይወታቸውን በመሥዋዕትነት ሰጥተዋል።"
+      },
+      {
+        id: 29,
+        section: "Part III: Multiple Choice (Q19 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "19. Besides military service, how did Ethiopian athletes Derartu Tulu and Haile Gebreselassie demonstrate patriotism?",
+        options: [
+          { key: "A", text: "A. By drafting national citizenship proclamations" },
+          { key: "B", text: "B. By raising Ethiopia's name and national flag on the global stage" },
+          { key: "C", text: "C. By serving as judges in federal courts" },
+          { key: "D", text: "D. By leading local anti-smuggling patrols" }
+        ],
+        correct: "B",
+        explanationEn: "Patriotism is not limited to military defense; athletes like Derartu Tulu and Haile Gebreselassie brought immense national pride by raising Ethiopia's flag in international competitions.",
+        explanationAm: "ሀገር ወዳድነት በጦር ሜዳ ብቻ ሳይሆን እንደ አትሌት ደራርቱ ቱሉ እና ኃይሌ ገብረሥላሴ በዓለም አቀፍ መድረኮች የኢትዮጵያን ሰንደቅ ዓላማ ከፍ አድርጎ በማውለብለብም ይገለጻል።"
+      },
+      {
+        id: 30,
+        section: "Part III: Multiple Choice (Q20 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "20. Which of the following professions can also express patriotism in daily life?",
+        options: [
+          { key: "A", text: "A. Diplomacy, education, medicine, agriculture, and trade" },
+          { key: "B", text: "B. Tax evasion, smuggling, and corruption" },
+          { key: "C", text: "C. Littering, vandalism, and discrimination" },
+          { key: "D", text: "D. Isolationism and civic apathy" }
+        ],
+        correct: "A",
+        explanationEn: "Citizens express patriotism every day by serving their country faithfully in diplomacy, education, medicine, agriculture, trade, arts, and public service.",
+        explanationAm: "ዜጎች በዲፕሎማሲ፣ በትምህርት፣ በሕክምና፣ በግብርና፣ በንግድና በተለያዩ ሙያዎች ሀገራቸውን በታማኝነት በማገልገል ሀገር ወዳድነታቸውን ማሳየት ይችላሉ።"
+      },
+      {
+        id: 31,
+        section: "Part III: Multiple Choice (Q21 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "21. How does good citizenship contribute to the survival of a democratic system?",
+        options: [
+          { key: "A", text: "A. By eliminating all public debate among citizens" },
+          { key: "B", text: "B. By concentrating power in a single ruler without accountability" },
+          { key: "C", text: "C. By fostering a safe, supportive society and upholding justice and equality" },
+          { key: "D", text: "D. By discouraging citizens from questioning societal injustices" }
+        ],
+        correct: "C",
+        explanationEn: "A healthy, long-lasting democracy relies on good citizens who uphold justice and equality, engage in constructive debate, and build a safe, supportive society.",
+        explanationAm: "ጤናማና ዘላቂ ዴሞክራሲያዊ ሥርዓት እንዲኖር ፍትሕንና እኩልነትን የሚያስከብሩ፣ ገንቢ ውይይት የሚያደርጉና ደኅንነቱ የተጠበቀ ማኅበረሰብ የሚገነቡ መልካም ዜጎች ወሳኝ ናቸው።"
+      },
+      {
+        id: 32,
+        section: "Part III: Multiple Choice (Q22 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "22. How does good citizenship help reduce violence in a diverse society?",
+        options: [
+          { key: "A", text: "A. It promotes fairness, mutual respect, and inclusion so no group feels excluded" },
+          { key: "B", text: "B. It suppresses minority languages and cultural expressions" },
+          { key: "C", text: "C. It prevents citizens from reporting crimes to the police" },
+          { key: "D", text: "D. It encourages hostility toward people with opposing viewpoints" }
+        ],
+        correct: "A",
+        explanationEn: "When citizens practice fairness, mutual respect, and inclusion, nobody feels marginalized or excluded, thereby reducing conflicts based on religion, language, or ethnicity.",
+        explanationAm: "ዜጎች ፍትሓዊነትን፣ መከባበርንና አካታችነትን ሲተገብሩ ማንም የተገለለ ስለማይሰማው በሃይማኖት፣ በቋንቋ ወይም በብሔር ልዩነት የሚነሱ ግጭቶችን ይቀንሳል።"
+      },
+      {
+        id: 33,
+        section: "Part III: Multiple Choice (Q23 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "23. What happens when students practice good citizenship in the classroom, such as keeping the room clean and respecting peers?",
+        options: [
+          { key: "A", text: "A. Classmates become more divided along ethnic lines" },
+          { key: "B", text: "B. Teachers lose authority to enforce school regulations" },
+          { key: "C", text: "C. Constructive discussion is replaced by hostility" },
+          { key: "D", text: "D. Others appreciate and tolerate them, creating a caring learning environment" }
+        ],
+        correct: "D",
+        explanationEn: "Practicing respect, cleanliness, and responsibility in school encourages mutual appreciation and tolerance among students, making the school a better place for everyone.",
+        explanationAm: "ተማሪዎች በክፍል ውስጥ ንጽሕናን ሲጠብቁና ጓደኞቻቸውን ሲያከብሩ ሌሎችም ስለሚያደንቋቸውና ስለሚያከብሯቸው ሰላማዊና ተንከባካቢ የመማሪያ አካባቢ ይፈጠራል።"
+      },
+      {
+        id: 34,
+        section: "Part III: Multiple Choice (Q24 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "24. Which authority determines the legal rules and conditions for acquiring or losing citizenship in a sovereign country?",
+        options: [
+          { key: "A", text: "A. The United Nations Security Council" },
+          { key: "B", text: "B. Neighboring foreign states" },
+          { key: "C", text: "C. International tourist agencies" },
+          { key: "D", text: "D. Each individual sovereign state through its own laws" }
+        ],
+        correct: "D",
+        explanationEn: "International law leaves it up to each sovereign state to define who its citizens are and establish its own procedures for granting and revoking nationality.",
+        explanationAm: "በዓለም አቀፍ ሕግ መሠረት እያንዳንዱ ሉዓላዊ ሀገር በራሱ ሕግ ዜጎቹ እነማን እንደሆኑ የመወሰንና ዜግነት የሚገኝበትንና የሚታጣበትን መንገድ የመደንገግ ሥልጣን አለው።"
+      },
+      {
+        id: 35,
+        section: "Part III: Multiple Choice (Q25 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "25. By what Latin-derived legal concept is 'citizenship by place of birth' commonly known?",
+        options: [
+          { key: "A", text: "A. Right of soil (jus soli)" },
+          { key: "B", text: "B. Right of blood (jus sanguinis)" },
+          { key: "C", text: "C. Right of naturalization" },
+          { key: "D", text: "D. Right of renunciation" }
+        ],
+        correct: "A",
+        explanationEn: "Citizenship by place of birth is referred to as the 'right of soil' (jus soli), meaning nationality is determined by the territory on which a person is born.",
+        explanationAm: "በትውልድ ቦታ ዜግነት የማግኘት መርሕ 'የመሬት መብት' (Right of soil / Jus soli) ተብሎ ይታወቃል።"
+      },
+      {
+        id: 36,
+        section: "Part III: Multiple Choice (Q26 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "26. According to the principle of 'right of soil', who automatically becomes a citizen of a state?",
+        options: [
+          { key: "A", text: "A. Anyone whose grandparents lived in the country" },
+          { key: "B", text: "B. Any tourist who visits the country for four years" },
+          { key: "C", text: "C. Any foreign spouse who applies for a visa" },
+          { key: "D", text: "D. Everyone born within the territorial boundaries of that state" }
+        ],
+        correct: "D",
+        explanationEn: "Under the right of soil principle, every child born inside the territorial borders of a country automatically acquires the citizenship of that state.",
+        explanationAm: "በ'የመሬት መብት' (Right of soil) መርሕ መሠረት በአንድ ሀገር ግዛት ውስጥ የተወለደ ማንኛውም ሰው በቀጥታ የዚያ ሀገር ዜጋ ይሆናል።"
+      },
+      {
+        id: 37,
+        section: "Part III: Multiple Choice (Q27 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "27. What is the principle of 'citizenship by descent' commonly called?",
+        options: [
+          { key: "A", text: "A. Right of residence" },
+          { key: "B", text: "B. Right of soil" },
+          { key: "C", text: "C. Blood right (right of blood)" },
+          { key: "D", text: "D. Right of asylum" }
+        ],
+        correct: "C",
+        explanationEn: "Citizenship by descent is referred to as 'blood right' (jus sanguinis) because nationality is inherited through the bloodline/nationality of one's parents.",
+        explanationAm: "በወላጆች ዜግነት አማካኝነት ዜግነት የማግኘት መርሕ 'የደም መብት' (Blood right) ይባላል።"
+      },
+      {
+        id: 38,
+        section: "Part III: Multiple Choice (Q28 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "28. How is a child's citizenship determined under the principle of 'citizenship by descent'?",
+        options: [
+          { key: "A", text: "A. Solely by the hospital where the child was delivered" },
+          { key: "B", text: "B. By the nationality of one or both parents, regardless of birthplace" },
+          { key: "C", text: "C. By the language spoken in the child's neighborhood" },
+          { key: "D", text: "D. By applying for naturalization after turning eighteen" }
+        ],
+        correct: "B",
+        explanationEn: "Under citizenship by descent, a child acquires the nationality of one or both parents regardless of which country the child was born in.",
+        explanationAm: "በደም ሐረግ ዜግነት (Citizenship by descent) መሠረት አንድ ሕፃን የትም ሀገር ቢወለድ ዜግነቱ የሚወሰነው በአንዱ ወይም በሁለቱም ወላጆቹ ዜግነት ነው።"
+      },
+      {
+        id: 39,
+        section: "Part III: Multiple Choice (Q29 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "29. What is 'naturalization'?",
+        options: [
+          { key: "A", text: "A. The legal process by which a foreign individual applies and becomes a citizen of a country" },
+          { key: "B", text: "B. Automatic citizenship acquired at the moment of birth on national soil" },
+          { key: "C", text: "C. The involuntary revocation of citizenship due to criminal acts" },
+          { key: "D", text: "D. The loss of nationality upon traveling abroad" }
+        ],
+        correct: "A",
+        explanationEn: "Naturalization is the legal process by which a non-citizen (foreign national) submits an application, fulfills statutory requirements, and is granted citizenship after birth.",
+        explanationAm: "ናቹራላይዜሽን (Naturalization) ማለት አንድ የውጭ ሀገር ዜጋ ሕጋዊ ማመልከቻ አቅርቦና የተቀመጡ መስፈርቶችን አሟልቶ የአንድ ሀገር ዜጋ የሚሆንበት ሕጋዊ ሂደት ነው።"
+      },
+      {
+        id: 40,
+        section: "Part III: Multiple Choice (Q30 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "30. Which two pathways to citizenship by naturalization are specifically highlighted in Grade 7 Citizenship Education?",
+        options: [
+          { key: "A", text: "A. Marriage and adoption" },
+          { key: "B", text: "B. Tourism and business investment" },
+          { key: "C", text: "C. Military conquest and asylum" },
+          { key: "D", text: "D. Birthright and descent" }
+        ],
+        correct: "A",
+        explanationEn: "While naturalization has several forms, Unit 1 specifically highlights two pathways: Citizenship by Marriage and Citizenship by Adoption.",
+        explanationAm: "በ7ኛ ክፍል የዜግነት ትምህርት ውስጥ በናቹራላይዜሽን ዜግነት ከሚገኝባቸው መንገዶች መካከል በዋናነት በጋብቻ (Marriage) እና በጉዲፈቻ (Adoption) ዜግነት ማግኘት ተብራርተዋል።"
+      },
+      {
+        id: 41,
+        section: "Part III: Multiple Choice (Q31 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "31. How can a foreign national acquire citizenship through marriage?",
+        options: [
+          { key: "A", text: "A. Automatically without submitting any legal request" },
+          { key: "B", text: "B. Simply by residing in the spouse's home country for one week" },
+          { key: "C", text: "C. By renouncing all family ties without government approval" },
+          { key: "D", text: "D. By marrying a citizen of that country and submitting an application" }
+        ],
+        correct: "D",
+        explanationEn: "A foreign national who marries a citizen of a country may be granted citizenship of that country upon submitting a formal application and meeting legal conditions.",
+        explanationAm: "አንድ የውጭ ሀገር ዜጋ የአንድን ሀገር ዜጋ ሲያገባ ሕጋዊ ማመልከቻ አቅርቦ መስፈርቶችን ሲያሟላ የዚያ ሀገር ዜግነት ይሰጠዋል።"
+      },
+      {
+        id: 42,
+        section: "Part III: Multiple Choice (Q32 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "32. Which of the following is an eligibility criterion for a child to acquire citizenship through international adoption?",
+        options: [
+          { key: "A", text: "A. The adopted child must be over 25 years old" },
+          { key: "B", text: "B. The child must be under the age of 18" },
+          { key: "C", text: "C. The adoptive parents must be temporary visitors" },
+          { key: "D", text: "D. The child must have no prior nationality" }
+        ],
+        correct: "B",
+        explanationEn: "For citizenship by adoption to be valid, the adopted child must be a minor under the age of 18 and a permanent citizen of their country of origin.",
+        explanationAm: "በጉዲፈቻ ዜግነት ለማግኘት ከሚያስፈልጉ ዋና ዋና መስፈርቶች አንዱ በጉዲፈቻ የሚወሰደው ልጅ ዕድሜው ከ18 ዓመት በታች መሆኑ ነው።"
+      },
+      {
+        id: 43,
+        section: "Part III: Multiple Choice (Q33 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "33. Besides the child's age requirement, what status must the adoptive parents hold for citizenship by adoption to be granted?",
+        options: [
+          { key: "A", text: "A. Permanent citizens of the state by birth or naturalization" },
+          { key: "B", text: "B. Temporary diplomats stationed abroad" },
+          { key: "C", text: "C. Stateless residents without legal documentation" },
+          { key: "D", text: "D. Citizens of a neighboring country only" }
+        ],
+        correct: "A",
+        explanationEn: "The adoptive parent or couple must be recognized as legal parents and hold permanent citizenship of the adopting state either by birth or by naturalization.",
+        explanationAm: "በጉዲፈቻ ዜግነት እንዲሰጥ አሳዳጊ ወላጆች (ባልና ሚስት ወይም ግለሰብ) በትውልድ ወይም በሕጋዊ መንገድ የዚያ ሀገር ቋሚ ዜጎች መሆን አለባቸው።"
+      },
+      {
+        id: 44,
+        section: "Part III: Multiple Choice (Q34 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "34. What is the key difference between acquiring citizenship by birth/descent and acquiring it by naturalization?",
+        options: [
+          { key: "A", text: "A. Naturalization requires no legal conditions or application" },
+          { key: "B", text: "B. Citizenship by birth applies only to adults over eighteen" },
+          { key: "C", text: "C. Naturalization is a legal process after birth requiring an application by a foreigner" },
+          { key: "D", text: "D. Citizenship by descent requires living in the country for four years first" }
+        ],
+        correct: "C",
+        explanationEn: "Citizenship by birth or descent is acquired automatically at birth, whereas naturalization is a formal legal procedure undertaken after birth by a foreign individual who applies and qualifies.",
+        explanationAm: "በትውልድ ቦታ ወይም በደም ሐረግ የሚገኝ ዜግነት ሲወለዱ ወዲያውኑ የሚገኝ ሲሆን፣ ናቹራላይዜሽን ግን ከተወለዱ በኋላ የውጭ ሀገር ዜጋ አመልክቶ የሚያገኘው ሕጋዊ ሂደት ነው።"
+      },
+      {
+        id: 45,
+        section: "Part III: Multiple Choice (Q35 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "35. What does 'loss of citizenship' mean?",
+        options: [
+          { key: "A", text: "A. Traveling outside one's home country for education" },
+          { key: "B", text: "B. Holding a passport that has expired" },
+          { key: "C", text: "C. Moving from a rural area to a capital city" },
+          { key: "D", text: "D. A circumstance in which a person is no longer recognized as a lawful citizen of a country" }
+        ],
+        correct: "D",
+        explanationEn: "Loss of citizenship refers to a legal situation in which an individual ceases to be recognized as a lawful citizen of a particular state.",
+        explanationAm: "ዜግነትን ማጣት (Loss of citizenship) ማለት አንድ ግለሰብ ከዚያ በኋላ የአንድ ሀገር ሕጋዊ ዜጋ ተደርጎ የማይታወቅበት ሁኔታ ነው።"
+      },
+      {
+        id: 46,
+        section: "Part III: Multiple Choice (Q36 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "36. Into which two broad categories are all ways of losing citizenship classified?",
+        options: [
+          { key: "A", text: "A. Temporary and permanent loss" },
+          { key: "B", text: "B. Voluntary and involuntary loss" },
+          { key: "C", text: "C. Domestic and international loss" },
+          { key: "D", text: "D. Constitutional and customary loss" }
+        ],
+        correct: "B",
+        explanationEn: "Across different legal systems, all forms of losing citizenship fall into two main categories: voluntary loss (by personal choice) and involuntary loss (revoked by the state without consent).",
+        explanationAm: "ዜግነትን የማጣት መንገዶች በሁለት ዋና ዋና ክፍሎች ይመደባሉ፤ እነሱም በፈቃደኝነት ዜግነትን ማጣት (Voluntary) እና ያለ ፈቃድ ወይም በግዴታ ዜግነትን ማጣት (Involuntary) ናቸው።"
+      },
+      {
+        id: 47,
+        section: "Part III: Multiple Choice (Q37 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "37. What characterizes 'voluntary loss of citizenship'?",
+        options: [
+          { key: "A", text: "A. A citizen freely decides to give up or formally renounce their citizenship status" },
+          { key: "B", text: "B. A court revokes a person's nationality as punishment for treason" },
+          { key: "C", text: "C. A child automatically loses nationality upon turning eighteen" },
+          { key: "D", text: "D. A government cancels citizenship without informing the individual" }
+        ],
+        correct: "A",
+        explanationEn: "Voluntary loss occurs when a citizen freely chooses to give up or formally renounce their nationality in accordance with the country's legal procedures.",
+        explanationAm: "በፈቃደኝነት ዜግነትን ማጣት ማለት አንድ ዜጋ በራሱ ነፃ ውሳኔና ፍላጎት ዜግነቱን ለመተው በሕግ መሠረት ሲያመለክት ነው።"
+      },
+      {
+        id: 48,
+        section: "Part III: Multiple Choice (Q38 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "38. How does 'involuntary loss of citizenship' occur in countries whose laws permit it?",
+        options: [
+          { key: "A", text: "A. Whenever a citizen votes against the ruling party" },
+          { key: "B", text: "B. Instantly without any legal procedure or review" },
+          { key: "C", text: "C. Whenever a citizen marries a foreign national" },
+          { key: "D", text: "D. Citizenship is revoked through a series of legal steps when a citizen fails to meet legal requirements" }
+        ],
+        correct: "D",
+        explanationEn: "In states that allow involuntary deprivation, revocation is not instantaneous; it must follow a series of formal legal steps when a person violates specific statutory conditions.",
+        explanationAm: "ያለ ፈቃድ ዜግነትን መገፈፍ በሚፈቅዱ ሀገራት ውስጥ ዜግነት የሚሰረዘው ግለሰቡ ሕጋዊ ግዴታዎችን ሳያሟላ ሲቀር በተከታታይ ሕጋዊ ሂደቶች አልፎ ነው።"
+      },
+      {
+        id: 49,
+        section: "Part III: Multiple Choice (Q39 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "39. In what year did Ethiopia enact its first written citizenship law?",
+        options: [
+          { key: "A", text: "A. 1995 G.C." },
+          { key: "B", text: "B. 2003 G.C." },
+          { key: "C", text: "C. 1955 G.C." },
+          { key: "D", text: "D. 1930 G.C." }
+        ],
+        correct: "D",
+        explanationEn: "Ethiopia was a pioneer in Africa by enacting its first written nationality/citizenship law in 1930 G.C.",
+        explanationAm: "ኢትዮጵያ በአፍሪካ ቀዳሚ በመሆን የመጀመሪያውን የጽሑፍ የዜግነት ሕግ ያወጣችው በ1930 (እ.ኤ.አ) ነው።"
+      },
+      {
+        id: 50,
+        section: "Part III: Multiple Choice (Q40 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "40. Prior to the enactment of Ethiopia's first written citizenship law in 1930 G.C., how was citizenship primarily defined?",
+        options: [
+          { key: "A", text: "A. By United Nations treaties" },
+          { key: "B", text: "B. By Proclamation No. 378/2003" },
+          { key: "C", text: "C. By custom and tradition" },
+          { key: "D", text: "D. By written municipal registries" }
+        ],
+        correct: "C",
+        explanationEn: "Before 1930 G.C., Ethiopia had no codified written nationality statute, so citizenship status was defined primarily by long-standing custom and tradition.",
+        explanationAm: "ከ1930 (እ.ኤ.አ) የመጀመሪያው የጽሑፍ የዜግነት ሕግ መውጣት በፊት በኢትዮጵያ ውስጥ ዜግነት የሚታወቀው በልማድና በባህል (Custom and tradition) ነበር።"
+      },
+      {
+        id: 51,
+        section: "Part III: Multiple Choice (Q41 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "41. Which article of the 1995 FDRE Constitution states that any person of either gender who has both or either Ethiopian parents is an Ethiopian citizen?",
+        options: [
+          { key: "A", text: "A. Article 12" },
+          { key: "B", text: "B. Article 6" },
+          { key: "C", text: "C. Article 33" },
+          { key: "D", text: "D. Article 55" }
+        ],
+        correct: "B",
+        explanationEn: "Article 6 of the 1995 FDRE Constitution establishes the fundamental rule of Ethiopian citizenship by descent (blood right) through either or both parents.",
+        explanationAm: "የ1995 (እ.ኤ.አ) የኢፌዴሪ ሕገ-መንግሥት አንቀጽ 6 ሁለቱም ወይም አንደኛው ወላጅ ኢትዮጵያዊ የሆነ ማንኛውም ሰው ኢትዮጵያዊ ዜጋ መሆኑን ይደነግጋል።"
+      },
+      {
+        id: 52,
+        section: "Part III: Multiple Choice (Q42 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "42. Which proclamation currently provides the detailed legal rules governing Ethiopian nationality?",
+        options: [
+          { key: "A", text: "A. Proclamation No. 1/1995" },
+          { key: "B", text: "B. Proclamation No. 100/1930" },
+          { key: "C", text: "C. Proclamation No. 250/2010" },
+          { key: "D", text: "D. Proclamation No. 378/2003" }
+        ],
+        correct: "D",
+        explanationEn: "The Ethiopian Nationality Proclamation No. 378/2003 sets out the detailed legal provisions for acquiring, retaining, and losing Ethiopian nationality.",
+        explanationAm: "የኢትዮጵያ ዜግነት ዝርዝር ሕጎችንና መመሪያዎችን የያዘው አዋጅ 'የኢትዮጵያ ዜግነት አዋጅ ቁጥር 378/2003' ነው።"
+      },
+      {
+        id: 53,
+        section: "Part III: Multiple Choice (Q43 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "43. According to Proclamation No. 378/2003, what is the primary mode of acquiring Ethiopian nationality at birth?",
+        options: [
+          { key: "A", text: "A. Place of birth (right of soil)" },
+          { key: "B", text: "B. Descent (blood right)" },
+          { key: "C", text: "C. Automatic naturalization at birth" },
+          { key: "D", text: "D. Purchase of property in Ethiopia" }
+        ],
+        correct: "B",
+        explanationEn: "Under Proclamation No. 378/2003 and the FDRE Constitution, Ethiopian nationality at birth is acquired primarily by descent (blood right) from an Ethiopian mother or father.",
+        explanationAm: "በአዋጅ ቁጥር 378/2003 መሠረት የኢትዮጵያ ዜግነት በዋናነት የሚገኘው በትውልድ ወይም በደም ሐረግ (Descent / Blood right) ነው።"
+      },
+      {
+        id: 54,
+        section: "Part III: Multiple Choice (Q44 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "44. Does Ethiopian nationality law grant broad automatic citizenship to anyone born on Ethiopian territory regardless of parents' nationality?",
+        options: [
+          { key: "A", text: "A. Yes, to every child born in an Ethiopian hospital" },
+          { key: "B", text: "B. Yes, if the parents are foreign tourists" },
+          { key: "C", text: "C. Yes, under the principle of right of soil" },
+          { key: "D", text: "D. No, there are no broad rights to citizenship based solely on birthplace on the land" }
+        ],
+        correct: "D",
+        explanationEn: "Ethiopia does not grant broad automatic citizenship based solely on place of birth (right of soil); nationality is governed primarily by descent and formal naturalization.",
+        explanationAm: "አይሰጥም፤ በኢትዮጵያ የዜግነት ሕግ መሠረት ኢትዮጵያ ውስጥ በመወለድ ብቻ (Right of soil) የሚገኝ ሰፊ የዜግነት መብት የለም።"
+      },
+      {
+        id: 55,
+        section: "Part III: Multiple Choice (Q45 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "45. For how many years must a foreigner have established domicile and lived in Ethiopia prior to applying for naturalization under Proclamation No. 378/2003?",
+        options: [
+          { key: "A", text: "A. At least one year" },
+          { key: "B", text: "B. At least two years" },
+          { key: "C", text: "C. At least ten years" },
+          { key: "D", text: "D. At least four years" }
+        ],
+        correct: "D",
+        explanationEn: "Article 5 of Proclamation No. 378/2003 requires a foreign applicant to have established domicile in Ethiopia and lived there for a total of at least four years before submitting the application.",
+        explanationAm: "በአዋጅ ቁጥር 378/2003 መሠረት አንድ የውጭ ሀገር ዜጋ የኢትዮጵያ ዜግነት ለመጠየቅ ማመልከቻ ከማስገባቱ በፊት በኢትዮጵያ ውስጥ ቢያንስ ለ4 ዓመታት መኖር አለበት።"
+      },
+      {
+        id: 56,
+        section: "Part III: Multiple Choice (Q46 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "46. Which language requirement must a foreign applicant satisfy to acquire Ethiopian citizenship through naturalization?",
+        options: [
+          { key: "A", text: "A. Fluency in at least three foreign languages" },
+          { key: "B", text: "B. Ability to read and write Ge'ez script" },
+          { key: "C", text: "C. Ability to communicate in any of the languages of Ethiopia's nations/nationalities" },
+          { key: "D", text: "D. Passing an advanced university literature exam" }
+        ],
+        correct: "C",
+        explanationEn: "To naturalize as an Ethiopian citizen, the applicant must be able to communicate in any one of the languages spoken by the nations and nationalities of Ethiopia.",
+        explanationAm: "የኢትዮጵያ ዜግነትን በሕጋዊ መንገድ ለማግኘት አመልካቹ ከኢትዮጵያ ብሔር ብሔረሰቦች ቋንቋዎች በአንዱ መግባባት መቻል አለበት።"
+      },
+      {
+        id: 57,
+        section: "Part III: Multiple Choice (Q47 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "47. Which financial requirement applies to a foreigner seeking Ethiopian nationality through naturalization?",
+        options: [
+          { key: "A", text: "A. Donating half of their wealth to the state treasury" },
+          { key: "B", text: "B. Having a sufficient and lawful source of income to support themselves and their family" },
+          { key: "C", text: "C. Owning commercial factories in Addis Ababa" },
+          { key: "D", text: "D. Paying an annual citizenship tax in foreign currency" }
+        ],
+        correct: "B",
+        explanationEn: "The applicant must demonstrate a sufficient and lawful source of income capable of supporting themselves and their family.",
+        explanationAm: "አመልካቹ ራሱንና ቤተሰቡን ለማስተዳደር የሚያስችል በቂና ሕጋዊ የገቢ ምንጭ ሊኖረው ይገባል።"
+      },
+      {
+        id: 58,
+        section: "Part III: Multiple Choice (Q48 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "48. Which moral and legal standards must an applicant meet under Proclamation No. 378/2003?",
+        options: [
+          { key: "A", text: "A. Be a person of good character and have no criminal record" },
+          { key: "B", text: "B. Have served in a foreign military force" },
+          { key: "C", text: "C. Hold dual citizenship with at least two other countries" },
+          { key: "D", text: "D. Be under the age of majority" }
+        ],
+        correct: "A",
+        explanationEn: "Under Proclamation No. 378/2003, a naturalization applicant must have reached the age of majority, be a person of good moral character, and have no criminal record.",
+        explanationAm: "በአዋጅ ቁጥር 378/2003 መሠረት አመልካቹ መልካም ሥነ-ምግባር ያለውና ከወንጀል ነፃ (No criminal record) መሆን አለበት።"
+      },
+      {
+        id: 59,
+        section: "Part III: Multiple Choice (Q49 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "49. Under Proclamation No. 378/2003, what must a naturalization applicant demonstrate regarding their previous nationality?",
+        options: [
+          { key: "A", text: "A. That they will retain full voting rights in their former country" },
+          { key: "B", text: "B. That they are released from their previous nationality, acquiring Ethiopian nationality releases them, or they are stateless" },
+          { key: "C", text: "C. That their former government approves their Ethiopian tax status" },
+          { key: "D", text: "D. That they have never held a passport from any state" }
+        ],
+        correct: "B",
+        explanationEn: "Because Ethiopian law does not generally permit dual citizenship, the applicant must show they have been released from their previous nationality, that acquiring Ethiopian nationality automatically releases them, or that they are stateless.",
+        explanationAm: "አመልካቹ ከቀድሞ ዜግነቱ መለቀቁን፣ የኢትዮጵያን ዜግነት ሲያገኝ ከቀድሞ ዜግነቱ የሚለቀቅ መሆኑን ወይም ዜግነት የሌለው (Stateless) መሆኑን ማረጋገጥ አለበት።"
+      },
+      {
+        id: 60,
+        section: "Part III: Multiple Choice (Q50 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "50. What final formal step is required of a naturalization applicant under Article 12 of Proclamation No. 378/2003?",
+        options: [
+          { key: "A", text: "A. Paying a non-refundable bond to local elders" },
+          { key: "B", text: "B. Taking the oath of allegiance" },
+          { key: "C", text: "C. Changing their family surname" },
+          { key: "D", text: "D. Serving two years in public administration" }
+        ],
+        correct: "B",
+        explanationEn: "As the final requirement under Article 12 of Proclamation No. 378/2003, the applicant must take the formal oath of allegiance to Ethiopia.",
+        explanationAm: "በአዋጅ ቁጥር 378/2003 አንቀጽ 12 መሠረት አመልካቹ ዜግነት ከማግኘቱ በፊት ለኢትዮጵያ ታማኝ ለመሆን ቃለ-መሐላ (Oath of allegiance) መፈጸም አለበት።"
+      },
+      {
+        id: 61,
+        section: "Part III: Multiple Choice (Q51 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "51. Under what condition may Ethiopia grant citizenship in 'exceptional cases' without requiring all standard naturalization criteria?",
+        options: [
+          { key: "A", text: "A. When a foreigner purchases residential land" },
+          { key: "B", text: "B. When a foreigner visits Ethiopia for five consecutive holidays" },
+          { key: "C", text: "C. When a foreigner has made an exceptional or significant contribution in Ethiopia's interest" },
+          { key: "D", text: "D. When a foreigner speaks four international languages" }
+        ],
+        correct: "C",
+        explanationEn: "In exceptional cases, the Ethiopian government may grant citizenship as special recognition to a foreigner who has made an outstanding contribution in Ethiopia's national interest, waiving standard residency or language rules.",
+        explanationAm: "በልዩ ሁኔታ (Exceptional cases) ለኢትዮጵያ ጥቅም ከፍተኛና ልዩ አስተዋጽኦ ያበረከተ የውጭ ሀገር ዜጋ መደበኛ መስፈርቶችን ሳያሟላ በልዩ እውቅና የኢትዮጵያ ዜግነት ሊሰጠው ይችላል።"
+      },
+      {
+        id: 62,
+        section: "Part III: Multiple Choice (Q52 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "52. Which article of the FDRE Constitution declares that no Ethiopian national may be stripped of their citizenship against their choice?",
+        options: [
+          { key: "A", text: "A. Article 33 (1)" },
+          { key: "B", text: "B. Article 6 (2)" },
+          { key: "C", text: "C. Article 12 (1)" },
+          { key: "D", text: "D. Article 1 (1)" }
+        ],
+        correct: "A",
+        explanationEn: "Article 33(1) of the 1995 FDRE Constitution guarantees that no Ethiopian national shall be deprived of their Ethiopian nationality against their will.",
+        explanationAm: "የኢፌዴሪ ሕገ-መንግሥት አንቀጽ 33(1) ማንኛውም ኢትዮጵያዊ ዜጋ ያለ ፈቃዱ ኢትዮጵያዊ ዜግነቱን እንደማይገፈፍ በግልጽ ይደነግጋል።"
+      },
+      {
+        id: 63,
+        section: "Part III: Multiple Choice (Q53 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "53. How can an Ethiopian citizen lose their Ethiopian citizenship according to Proclamation No. 378/2003?",
+        options: [
+          { key: "A", text: "A. By voluntarily renouncing Ethiopian citizenship or voluntarily acquiring another nationality" },
+          { key: "B", text: "B. By traveling abroad for medical treatment" },
+          { key: "C", text: "C. By criticizing government policies in a newspaper" },
+          { key: "D", text: "D. By failing to vote in a local election" }
+        ],
+        correct: "A",
+        explanationEn: "Under Ethiopian nationality law, loss of citizenship occurs only voluntarily—either by formally renouncing Ethiopian citizenship or by voluntarily acquiring the nationality of another country.",
+        explanationAm: "በአዋጅ ቁጥር 378/2003 መሠረት አንድ ኢትዮጵያዊ ዜግነቱን የሚያጣው በራሱ ፈቃድ ዜግነቱን ሲተው ወይም በፈቃደኝነት የሌላ ሀገር ዜግነት ሲይዝ ብቻ ነው።"
+      },
+      {
+        id: 64,
+        section: "Part III: Multiple Choice (Q54 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "54. Consider the textbook scenario: an Ethiopian mother and an American father have a baby in France. Under Ethiopian citizenship law, is the baby eligible for Ethiopian citizenship?",
+        options: [
+          { key: "A", text: "A. No, because the baby was born in France" },
+          { key: "B", text: "B. No, because only the father's nationality counts" },
+          { key: "C", text: "C. Yes, only after living in Ethiopia for four years" },
+          { key: "D", text: "D. Yes, by descent because at least one parent (the mother) is Ethiopian" }
+        ],
+        correct: "D",
+        explanationEn: "Under Article 6 of the FDRE Constitution, any child born to either an Ethiopian mother or an Ethiopian father is an Ethiopian citizen by descent regardless of where the birth occurred.",
+        explanationAm: "አዎን፤ በኢፌዴሪ ሕገ-መንግሥት አንቀጽ 6 መሠረት ሕፃኑ ፈረንሳይ ቢወለድም እናቱ ኢትዮጵያዊት ስለሆነች በደም ሐረግ (Descent) የኢትዮጵያ ዜግነት መብት አለው።"
+      },
+      {
+        id: 65,
+        section: "Part III: Multiple Choice (Q55 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "55. What is a 'constitution' as defined in the Unit 1 Glossary?",
+        options: [
+          { key: "A", text: "A. A temporary municipal regulation on market hours" },
+          { key: "B", text: "B. A historical record of ancient monarchs" },
+          { key: "C", text: "C. The fundamental law of a nation or state that guarantees individual civil rights and liberties" },
+          { key: "D", text: "D. A treaty signed between two neighboring states" }
+        ],
+        correct: "C",
+        explanationEn: "As defined in the Unit 1 Glossary, a constitution is the supreme, fundamental law of a nation or state that establishes governance principles and guarantees individual civil rights and liberties.",
+        explanationAm: "ሕገ-መንግሥት (Constitution) ማለት የአንድ ሀገር የበላይና መሠረታዊ ሕግ ሲሆን የዜጎችን መብቶችና ነፃነቶች የሚያረጋግጥ ሰነድ ነው።"
+      },
+      {
+        id: 66,
+        section: "Part III: Multiple Choice (Q56 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "56. How does the Unit 1 Glossary define 'citizenship law'?",
+        options: [
+          { key: "A", text: "A. International rules governing diplomatic immunity" },
+          { key: "B", text: "B. The law of a sovereign state determining citizenship rights and responsibilities within its jurisdiction" },
+          { key: "C", text: "C. School bylaws regulating student clubs and awards" },
+          { key: "D", text: "D. Traditional customs used only before 1930" }
+        ],
+        correct: "B",
+        explanationEn: "Citizenship law is the body of law of a sovereign state (and its jurisdictions) that determines how citizenship is acquired or lost and defines citizens' rights and duties.",
+        explanationAm: "የዜግነት ሕግ (Citizenship law) ማለት አንድ ሉዓላዊ ሀገር በግዛቱ ውስጥ የዜግነት መብቶችንና ግዴታዎችን የሚወስንበት ሕግ ነው።"
+      },
+      {
+        id: 67,
+        section: "Part III: Multiple Choice (Q57 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "57. Which of the following best illustrates 'responsibility' as defined in Unit 1?",
+        options: [
+          { key: "A", text: "A. Expecting others to clean up one's classroom waste" },
+          { key: "B", text: "B. Ignoring a neighbor whose house is on fire" },
+          { key: "C", text: "C. Accepting the duty to deal with tasks, complete homework, and protect public welfare" },
+          { key: "D", text: "D. Refusing to participate in community service activities" }
+        ],
+        correct: "C",
+        explanationEn: "Responsibility is the state or fact of having a moral and legal duty to carry out obligations—such as studying, completing homework, participating in community service, and protecting public welfare.",
+        explanationAm: "ኃላፊነት (Responsibility) ማለት የራስን ተግባር የመወጣት፣ የቤት ሥራን የመሥራት፣ በማኅበረሰብ አገልግሎት የመሳተፍና የጋራ ደኅንነትን የመጠበቅ ግዴታ ነው።"
+      },
+      {
+        id: 68,
+        section: "Part III: Multiple Choice (Q58 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "58. Why does good citizenship encourage students to engage in constructive debate with people holding opposing views?",
+        options: [
+          { key: "A", text: "A. To prove that only one ethnic group has valid ideas" },
+          { key: "B", text: "B. To silence classmates who disagree with the majority" },
+          { key: "C", text: "C. To find common ground, broaden perspectives, and resist all forms of extremism" },
+          { key: "D", text: "D. To avoid studying societal injustices and oppression" }
+        ],
+        correct: "C",
+        explanationEn: "Constructive debate fosters mutual respect, helps students find common ground with people different from themselves, deepens understanding of societal injustices, and builds resilience against extremism.",
+        explanationAm: "መልካም ዜግነት ተማሪዎች ከእነሱ የተለየ አመለካከት ካላቸው ሰዎች ጋር ገንቢ ውይይት እንዲያደርጉ የሚያበረታታው የጋራ መግባባት ለመፍጠር፣ አመለካከትን ለማስፋትና ማንኛውንም ዓይነት ጽንፈኝነት ለመከላከል ነው።"
+      },
+      {
+        id: 69,
+        section: "Part III: Multiple Choice (Q59 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "59. Which action demonstrates 'challenging injustice and promoting fairness' in a community?",
+        options: [
+          { key: "A", text: "A. Informing authorities about illegal drug dealing or theft in the neighborhood" },
+          { key: "B", text: "B. Spreading rumors about innocent neighbors" },
+          { key: "C", text: "C. Helping a friend cheat during a national examination" },
+          { key: "D", text: "D. Remaining silent when witnessing bullying at school" }
+        ],
+        correct: "A",
+        explanationEn: "Reporting criminal acts such as drug dealing or neighborhood theft to the authorities protects community safety, supports a fair judicial system, and upholds justice.",
+        explanationAm: "በአካባቢው የሚፈጸምን ሕገ-ወጥ የዕፅ ዝውውር ወይም ስርቆት ለሕግ አስከባሪ አካላት ማሳወቅ ፍትሕን የማስፈንና የማኅበረሰብን ደኅንነት የመጠበቅ ተግባር ነው።"
+      },
+      {
+        id: 70,
+        section: "Part III: Multiple Choice (Q60 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "60. Which statement accurately summarizes Ethiopia's status in African citizenship law history?",
+        options: [
+          { key: "A", text: "A. Ethiopia was the last African country to adopt a constitution" },
+          { key: "B", text: "B. Ethiopia abolished all citizenship laws in 1995" },
+          { key: "C", text: "C. Ethiopia relies exclusively on right of soil for nationality" },
+          { key: "D", text: "D. Ethiopia was a pioneer in African citizenship law, enacting its first written law in 1930 G.C." }
+        ],
+        correct: "D",
+        explanationEn: "Ethiopia was a pioneer in African citizenship legislation, enacting its first written citizenship law in 1930 G.C. and later enshrining modern nationality rights in the 1995 FDRE Constitution and Proclamation No. 378/2003.",
+        explanationAm: "ኢትዮጵያ በ1930 (እ.ኤ.አ) የመጀመሪያውን የጽሑፍ የዜግነት ሕግ በማውጣት በአፍሪካ ፈር ቀዳጅ ሀገር ናት።"
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let currentIndex = 0;
+    let studentName = "";
+    let studentId = "";
+    // userAnswers[i] stores { selected: string, isCorrect: boolean } or null
+    let userAnswers = new Array(quizData.length).fill(null);
+    let narratorEnabled = true;
+    let selectedBritishVoice = null;
+
+    // ==================== BRITISH FEMALE NARRATOR ENGINE ====================
+    function loadBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Libby Online (Natural) - English (United Kingdom)',
+        'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+        'Microsoft Hazel - English (United Kingdom)',
+        'Microsoft Susan - English (United Kingdom)',
+        'Kate',
+        'Serena',
+        'Stephanie',
+        'Fiona'
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match) {
+          selectedBritishVoice = match;
+          return;
+        }
+      }
+
+      const gbFemale = voices.find(v =>
+        (v.lang === 'en-GB' || v.lang === 'en_GB') &&
+        /female|woman|libby|sonia|hazel|susan|kate|serena/i.test(v.name)
+      );
+      if (gbFemale) {
+        selectedBritishVoice = gbFemale;
+        return;
+      }
+
+      const anyGb = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+      if (anyGb) {
+        selectedBritishVoice = anyGb;
+        return;
+      }
+
+      const anyEnFemale = voices.find(v => v.lang.startsWith('en') && /female|woman|zira|samantha/i.test(v.name));
+      if (anyEnFemale) {
+        selectedBritishVoice = anyEnFemale;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text, force = false) {
+      if (!('speechSynthesis' in window)) return;
+      if (!narratorEnabled && !force) return;
+
+      window.speechSynthesis.cancel();
+      loadBritishFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedBritishVoice) {
+        utterance.voice = selectedBritishVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.96;
+      utterance.pitch = 1.08;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleNarrator() {
+      narratorEnabled = !narratorEnabled;
+      const statusText = document.getElementById('narratorStatusText');
+      const pulse = document.getElementById('narratorPulse');
+      if (narratorEnabled) {
+        statusText.textContent = "UK Narrator: ON";
+        pulse.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        showToast("British Female Narrator enabled.", "🔊");
+        speakText("British narrator is now active.", true);
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        statusText.textContent = "UK Narrator: OFF";
+        pulse.className = "w-2.5 h-2.5 rounded-full bg-slate-400";
+        showToast("Narrator muted.", "🔇");
+      }
+    }
+
+    function previewBritishVoice() {
+      speakText("Welcome to Y T Tutorial Center! Please enter your full name and student I D number, then click Start Quiz Now to begin your Grade 7 Citizenship Education assessment.", true);
+      showToast("Playing British Female Narrator preview...", "🇬🇧");
+    }
+
+    function narrateCurrentQuestion() {
+      const item = quizData[currentIndex];
+      const cleanQ = item.question.replace(/^\d+\.\s*/, '');
+      let textToRead = `${item.section}. ${cleanQ} `;
+      if (item.type === 'mcq') {
+        textToRead += item.options.map(o => o.text).join('. ');
+      } else if (item.type === 'tf') {
+        textToRead += "Is this statement True, or False?";
+      } else if (item.type === 'matching') {
+        textToRead += "Click the matching term button from A to G on the right.";
+      }
+      speakText(textToRead, true);
+    }
+
+    function narrateCurrentExplanation() {
+      const item = quizData[currentIndex];
+      const ansObj = userAnswers[currentIndex];
+      const statusPrefix = ansObj
+        ? (ansObj.isCorrect ? "Well done! That is correct. " : "Incorrect. ")
+        : "";
+      speakText(`${statusPrefix}${item.explanationEn}`, true);
+    }
+
+    // ==================== TOAST HELPER (NO alert()) ====================
+    let toastTimer = null;
+    function showToast(message, icon = "ℹ️") {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // ==================== START QUIZ ====================
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+      const errEl = document.getElementById('idErrorMsg');
+
+      if (!nameVal || !idVal) {
+        errEl.classList.remove('hidden');
+        showToast("Please enter both your Full Name and Student ID Number.", "⚠️");
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      studentName = nameVal;
+      studentId = idVal;
+
+      document.getElementById('displayStudentName').textContent = `${studentName} (${studentId})`;
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('teacherDashboardScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      buildQuestionGrid();
+      renderQuestion(0);
+      speakText(`Hello ${studentName}. Let's begin Part 1, True or False. Question 1: ${quizData[0].question}`);
+    }
+
+    // ==================== QUESTION NAVIGATOR GRID ====================
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGridButtons');
+      grid.innerHTML = '';
+      quizData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => renderQuestion(idx);
+        btn.className = "py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        grid.appendChild(btn);
+      });
+      updateQuestionGridStyles();
+    }
+
+    function updateQuestionGridStyles() {
+      quizData.forEach((_, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        const ans = userAnswers[idx];
+        let base = "py-1.5 rounded-lg text-xs font-bold transition ";
+        if (idx === currentIndex) {
+          base += "ring-2 ring-blue-600 ring-offset-1 ";
+        }
+        if (!ans) {
+          base += idx === currentIndex ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        } else if (ans.isCorrect) {
+          base += "bg-emerald-500 text-white";
+        } else {
+          base += "bg-rose-500 text-white";
+        }
+        btn.className = base;
+      });
+    }
+
+    function toggleQuestionGrid() {
+      document.getElementById('questionGridDrawer').classList.toggle('hidden');
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion(index) {
+      currentIndex = index;
+      const item = quizData[index];
+      const existingAnswer = userAnswers[index];
+
+      document.getElementById('sectionBadge').textContent = item.section;
+      document.getElementById('questionCounter').textContent = `Question ${index + 1} of ${quizData.length}`;
+      document.getElementById('questionInstruction').textContent = item.instruction;
+      document.getElementById('questionText').textContent = item.question;
+
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const scoreCount = userAnswers.filter(a => a && a.isCorrect).length;
+      document.getElementById('answeredCountLabel').textContent = `Answered: ${answeredCount} of ${quizData.length}`;
+      document.getElementById('liveScoreDisplay').textContent = scoreCount;
+      document.getElementById('progressBar').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+      document.getElementById('backBtn').disabled = index === 0;
+      const nextBtn = document.getElementById('nextSkipBtn');
+      const nextLabel = document.getElementById('nextSkipLabel');
+      if (index === quizData.length - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        nextLabel.textContent = existingAnswer ? "Next Question" : "Jump Next / Skip";
+      }
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      if (item.type === 'matching') {
+        // Matching layout: Left prompt card + Right clickable term buttons
+        const wrapper = document.createElement('div');
+        wrapper.className = "grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch";
+
+        const leftCard = document.createElement('div');
+        leftCard.className = "md:col-span-5 p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 flex flex-col justify-center";
+        leftCard.innerHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">Column A — Prompt</span>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${item.question}</p>
+          <p class="text-xs text-slate-500 mt-3 font-medium">Click the matching term button on the right →</p>
+        `;
+
+        const rightCol = document.createElement('div');
+        rightCol.className = "md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          rightCol.appendChild(btn);
+        });
+
+        wrapper.appendChild(leftCard);
+        wrapper.appendChild(rightCol);
+        container.appendChild(wrapper);
+      } else if (item.type === 'tf') {
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3.5";
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          grid.appendChild(btn);
+        });
+        container.appendChild(grid);
+      } else {
+        const list = document.createElement('div');
+        list.className = "grid grid-cols-1 gap-3";
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      }
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (existingAnswer) {
+        showInstantFeedbackUI(item, existingAnswer.selected, existingAnswer.isCorrect);
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      updateQuestionGridStyles();
+    }
+
+    function createOptionButton(opt, existingAnswer, correctKey) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+
+      let classes = "w-full text-left px-4 py-3.5 rounded-2xl border-2 font-semibold text-sm sm:text-base transition-all flex items-center justify-between gap-3 ";
+
+      if (!existingAnswer) {
+        classes += "bg-white border-slate-200 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/60 cursor-pointer shadow-sm active:scale-[0.99]";
+        btn.onclick = () => handleOptionSelect(opt.key);
+      } else {
+        btn.disabled = true;
+        classes += "cursor-not-allowed ";
+
+        if (opt.key === correctKey) {
+          classes += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+        } else if (opt.key === existingAnswer.selected && !existingAnswer.isCorrect) {
+          classes += "bg-rose-50 border-rose-500 text-rose-950";
+        } else {
+          classes += "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+        }
+      }
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = opt.text;
+      btn.appendChild(labelSpan);
+
+      if (existingAnswer) {
+        const badge = document.createElement('span');
+        badge.className = "flex-shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full ";
+        if (opt.key === correctKey) {
+          badge.className += "bg-emerald-600 text-white";
+          badge.textContent = "✓ Correct";
+          btn.appendChild(badge);
+        } else if (opt.key === existingAnswer.selected && !existingAnswer.isCorrect) {
+          badge.className += "bg-rose-600 text-white";
+          badge.textContent = "✕ Your Choice";
+          btn.appendChild(badge);
+        }
+      }
+
+      btn.className = classes;
+      return btn;
+    }
+
+    // ==================== IRREVERSIBLE ANSWER SELECTION & INSTANT FEEDBACK ====================
+    function handleOptionSelect(selectedKey) {
+      if (userAnswers[currentIndex] !== null) {
+        showToast("Your answer is locked and irreversible.", "🔒");
+        return;
+      }
+
+      const item = quizData[currentIndex];
+      const isCorrect = selectedKey === item.correct;
+
+      userAnswers[currentIndex] = {
+        selected: selectedKey,
+        isCorrect: isCorrect
+      };
+
+      renderQuestion(currentIndex);
+
+      const correctOptionObj = item.options.find(o => o.key === item.correct);
+      const correctText = correctOptionObj ? correctOptionObj.text : item.correct;
+      if (isCorrect) {
+        speakText(`Correct! ${item.explanationEn}`);
+      } else {
+        speakText(`Incorrect. The correct answer is ${correctText}. ${item.explanationEn}`);
+      }
+    }
+
+    function showInstantFeedbackUI(item, selectedKey, isCorrect) {
+      const feedbackBox = document.getElementById('feedbackBox');
+      const iconEl = document.getElementById('feedbackBadgeIcon');
+      const headlineEl = document.getElementById('feedbackHeadline');
+      const correctLineEl = document.getElementById('feedbackCorrectLine');
+      const expEnEl = document.getElementById('explanationEn');
+      const expAmEl = document.getElementById('explanationAm');
+
+      const correctOpt = item.options.find(o => o.key === item.correct);
+      const selectedOpt = item.options.find(o => o.key === selectedKey);
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400');
+        iconEl.textContent = "✅";
+        headlineEl.textContent = "Correct Answer! (Answer Locked)";
+        headlineEl.className = "font-extrabold text-base text-emerald-900";
+        correctLineEl.textContent = `You selected: ${selectedOpt ? selectedOpt.text : selectedKey}`;
+        correctLineEl.className = "text-xs font-bold text-emerald-700";
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-400');
+        iconEl.textContent = "❌";
+        headlineEl.textContent = "Incorrect Selection (Answer Locked)";
+        headlineEl.className = "font-extrabold text-base text-rose-900";
+        correctLineEl.textContent = `Your Choice: ${selectedOpt ? selectedOpt.text : selectedKey}  |  Correct Answer: ${correctOpt ? correctOpt.text : item.correct}`;
+        correctLineEl.className = "text-xs font-bold text-rose-800";
+      }
+
+      expEnEl.textContent = item.explanationEn;
+      expAmEl.textContent = item.explanationAm;
+    }
+
+    // ==================== NAVIGATION: BACK & JUMP NEXT / SKIP ====================
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1);
+      }
+    }
+
+    function nextOrSkipQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      }
+    }
+
+    // ==================== AUTO-GRADING & SUBMISSION ====================
+    function submitQuiz() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const unansweredCount = quizData.length - answeredCount;
+
+      let tfScore = 0, matchScore = 0, mcqScore = 0;
+      quizData.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        if (ans && ans.isCorrect) {
+          if (item.type === 'tf') tfScore++;
+          else if (item.type === 'matching') matchScore++;
+          else if (item.type === 'mcq') mcqScore++;
+        }
+      });
+
+      const totalScore = tfScore + matchScore + mcqScore;
+      const percentage = ((totalScore / quizData.length) * 100).toFixed(1);
+      const nowStr = new Date().toLocaleString();
+
+      let letterGrade = "Needs Improvement";
+      if (percentage >= 90) letterGrade = "A (Excellent)";
+      else if (percentage >= 80) letterGrade = "B (Very Good)";
+      else if (percentage >= 70) letterGrade = "C (Good)";
+      else if (percentage >= 50) letterGrade = "D (Satisfactory)";
+
+      document.getElementById('resStudentName').textContent = studentName;
+      document.getElementById('resStudentId').textContent = studentId;
+      document.getElementById('resTimestamp').textContent = `Submitted: ${nowStr}`;
+      document.getElementById('resRawScore').textContent = totalScore;
+      document.getElementById('resPercentage').textContent = `${percentage}% (${unansweredCount} skipped)`;
+      document.getElementById('resGradeBadge').textContent = letterGrade;
+      document.getElementById('resBreakdown').textContent = `T/F: ${tfScore}/5 • Match: ${matchScore}/5 • MCQ: ${mcqScore}/60`;
+
+      const subject = encodeURIComponent(`Grade 7 Citizenship Education Unit 1 Quiz Result - ${studentName} (${studentId})`);
+      const bodyText =
+`YT TUTORIAL CENTER - OFFICIAL QUIZ SCORE REPORT
+--------------------------------------------------
+Student Full Name: ${studentName}
+Student ID Number: ${studentId}
+Assessment: Grade 7 Citizenship Education - Unit 1 (Citizenship)
+Date & Time: ${nowStr}
+
+SCORE SUMMARY:
+- Total Score: ${totalScore} / 70 (${percentage}%)
+- Performance Rating: ${letterGrade}
+- Part I (True/False): ${tfScore} / 5
+- Part II (Matching): ${matchScore} / 5
+- Part III (Multiple Choice): ${mcqScore} / 60
+- Unanswered / Skipped Items: ${unansweredCount}
+--------------------------------------------------
+Sent via YT Tutorial Center Interactive Quiz System (Contact: 0938017837)`;
+
+      document.getElementById('mailtoTeacherBtn').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      window.latestReportText = bodyText;
+
+      saveSubmissionRecord({
+        name: studentName,
+        id: studentId,
+        score: totalScore,
+        total: quizData.length,
+        percentage: parseFloat(percentage),
+        tfScore,
+        matchScore,
+        mcqScore,
+        timestamp: nowStr
+      });
+
+      buildReviewList();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      speakText(`Assessment submitted! ${studentName}, your final score is ${totalScore} out of 70, which is ${percentage} percent. You can now email your score report to your teacher.`);
+    }
+
+    function buildReviewList() {
+      const list = document.getElementById('reviewListContainer');
+      list.innerHTML = '';
+
+      quizData.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const correctOpt = item.options.find(o => o.key === item.correct);
+        const selectedOpt = ans ? item.options.find(o => o.key === ans.selected) : null;
+
+        const card = document.createElement('div');
+        const statusColor = !ans
+          ? "border-amber-300 bg-amber-50/40"
+          : ans.isCorrect
+            ? "border-emerald-300 bg-emerald-50/40"
+            : "border-rose-300 bg-rose-50/40";
+
+        const badgeHtml = !ans
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">Skipped</span>`
+          : ans.isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">Correct (+1)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">Incorrect (0)</span>`;
+
+        card.className = `p-4 rounded-2xl border ${statusColor} space-y-2`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-500">Item ${idx + 1} • ${item.section}</span>
+            ${badgeHtml}
+          </div>
+          <p class="text-sm font-bold text-slate-900">${item.question}</p>
+          <p class="text-xs font-semibold text-slate-700">
+            Your Answer: <span class="font-bold">${selectedOpt ? selectedOpt.text : 'None'}</span> &nbsp;|&nbsp;
+            Correct Answer: <span class="font-bold text-emerald-700">${correctOpt ? correctOpt.text : item.correct}</span>
+          </p>
+          <div class="text-xs text-slate-700 bg-white/85 p-3 rounded-xl space-y-1">
+            <p><strong>EN:</strong> ${item.explanationEn}</p>
+            <p class="font-amharic text-slate-900"><strong>አማርኛ:</strong> ${item.explanationAm}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function copyReportToClipboard() {
+      if (!window.latestReportText) return;
+      const ta = document.createElement('textarea');
+      ta.value = window.latestReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast("Score report copied! Ready to paste into email.", "📋");
+    }
+
+    function resetQuizForNewStudent() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      document.getElementById('studentNameInput').value = '';
+      document.getElementById('studentIdInput').value = '';
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== TEACHER SUMMARY DASHBOARD ====================
+    const STORAGE_KEY = "yt_tutorial_g7_citizenship_unit1_results_v1";
+
+    function getStoredSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissionRecord(record) {
+      const records = getStoredSubmissions();
+      records.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function openTeacherDashboard() {
+      renderTeacherDashboard();
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('teacherDashboardScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherDashboardScreen').classList.add('hidden');
+      if (studentName && studentId) {
+        document.getElementById('quizScreen').classList.remove('hidden');
+      } else {
+        document.getElementById('welcomeScreen').classList.remove('hidden');
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const records = getStoredSubmissions();
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      document.getElementById('dashTotalStudents').textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById('dashAvgScore').textContent = "0%";
+        document.getElementById('dashHighScore').textContent = "0 / 70";
+        document.getElementById('dashPassRate').textContent = "0%";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-400 font-medium">
+              No student submissions recorded yet on this browser. Completed quizzes automatically appear here.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const avgPct = (records.reduce((sum, r) => sum + r.percentage, 0) / records.length).toFixed(1);
+      const maxRaw = Math.max(...records.map(r => r.score));
+      const passCount = records.filter(r => r.percentage >= 50).length;
+      const passRate = ((passCount / records.length) * 100).toFixed(0);
+
+      document.getElementById('dashAvgScore').textContent = `${avgPct}%`;
+      document.getElementById('dashHighScore').textContent = `${maxRaw} / 70`;
+      document.getElementById('dashPassRate').textContent = `${passRate}%`;
+
+      records.forEach((rec, i) => {
+        const mailSubj = encodeURIComponent(`Student Result: ${rec.name} (${rec.id}) - ${rec.score}/70`);
+        const mailBody = encodeURIComponent(
+          `Student: ${rec.name}\nID: ${rec.id}\nScore: ${rec.score}/70 (${rec.percentage}%)\nBreakdown: T/F ${rec.tfScore}/5, Matching ${rec.matchScore}/5, MCQ ${rec.mcqScore}/60\nSubmitted: ${rec.timestamp}`
+        );
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-medium text-slate-700">${rec.id}</td>
+          <td class="py-3 px-4 font-extrabold text-emerald-700">${rec.score} / 70</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rec.percentage >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${rec.percentage}%
+            </span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+          <td class="py-3 px-4">
+            <a href="mailto:mesayferedegn2@gmail.com?subject=${mailSubj}&body=${mailBody}"
+              class="text-xs font-bold text-indigo-600 hover:underline">
+              Email Report
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportDashboardCSV() {
+      const records = getStoredSubmissions();
+      if (!records.length) {
+        showToast("No records available to export.", "⚠️");
+        return;
+      }
+      const headers = ["Full Name", "Student ID", "Score", "Total", "Percentage", "T/F", "Matching", "MCQ", "Timestamp"];
+      const rows = records.map(r => [
+        `"${r.name}"`, `"${r.id}"`, r.score, r.total, `${r.percentage}%`, r.tfScore, r.matchScore, r.mcqScore, `"${r.timestamp}"`
+      ].join(","));
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Grade7_Citizenship_Unit1_Results.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("CSV exported successfully.", "✅");
+    }
+
+    function clearTeacherRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTeacherDashboard();
+      showToast("Teacher dashboard records cleared.", "🗑️");
+    }
+  </script>
+</body>
+</html>
